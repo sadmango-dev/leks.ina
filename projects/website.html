@@ -4,33 +4,17 @@
         <title>Katya's Website</title>
         <link rel="stylesheet" href="../styles.css">
         <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     </head>
 <body>
     <div id="page-container">
     <div id="content-wrap">
-    <header>
-        <h1 style="font-family:verdana;">Ekaterina Leksina</h1>
-        <pre>W(<span id="words1">o</span>)ndering a(<span id="words2">b</span>)ou(<span id="words3">t </span>) the world with curiosity</pre>
-        <script>
-            (function () {
-            var words1 = ["o", "a"],
-                words2 = ["r", "b"],
-                words3 = ["t ", "nd"];
-            i = 0;
-                setInterval(function(){ 
-                    $('#words1').fadeOut(function(){
-                        $(this).html(words1[(i = (i + 1) % words1.length)]).fadeIn();
-                    }); 
-                    $('#words2').fadeOut(function(){
-                        $(this).html(words2[(i = (i + 1) % words2.length)]).fadeIn();
-                    }); 
-                    $('#words3').fadeOut(function(){
-                        $(this).html(words3[(i = (i + 1) % words3.length)]).fadeIn();
-                    }); 
-                }, 2500)
-            })();
-        </script>
+    <header class="sub-page">
+      <h1 style="font-family: verdana; font-size: 25px">
+        Ekaterina Leksina
+      </h1>
+      <pre>W(o/a)ndering a(b/r)ou(t/nd) the world with curiosity</pre>
     </header>
     
     <div class="mycontainer">
@@ -38,7 +22,7 @@
             <a href="../index.html">Home</a>
         </div>
         <div>
-            <a href="../education.html">Achievements and awards</a>
+            <a href="../education.html"><span class="nav-full">Achievements and awards</span><span class="nav-short">Flex page</span></a>
         </div>
         <div>
             <a href="../projects.html">Projects</a>

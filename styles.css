@@ -92,6 +92,8 @@ ul {
     margin-top: 4px;
 }
 
+.nav-short { display: none; }
+
 a:link,
 a:visited {
     color: rgb(6, 0, 128);
@@ -274,10 +276,78 @@ footer {
     margin-left: 5px;
 }
 
+.hamburger {
+    display: none;
+}
+
 @media (max-width: 700px) {
     body {
         padding-left: 16px;
         padding-right: 16px;
+        font-size: 13px;
+    }
+
+    /* Reorder: nav on top, then header, then content */
+    #content-wrap {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 80px;
+    }
+
+    .mycontainer {
+        order: -1;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-left: 0;
+        margin-top: 0;
+        padding-top: 10px;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid rgb(6, 0, 128);
+        gap: 0;
+    }
+
+    .mycontainer > div {
+        margin: 3px 8px;
+        font-size: 13px;
+    }
+
+    /* Mobile nav: short labels */
+    .nav-full { display: none; }
+    .nav-short { display: inline; }
+
+    /* Header: smaller name, tagline blends into content */
+    header {
+        order: 0;
+    }
+
+    header h1 {
+        font-size: 18px !important;
+        margin-bottom: 2px;
+    }
+
+    header pre {
+        font-size: 11px;
+        margin-top: 0;
+    }
+
+    /* Hide name + tagline on sub-pages for mobile */
+    header.sub-page h1,
+    header.sub-page pre {
+        display: none;
+    }
+
+    /* General font scaling */
+    h2 {
+        font-size: 16px;
+    }
+
+    h3 {
+        font-size: 14px;
+    }
+
+    p, pre, li, address {
+        font-size: 13px;
     }
 
     .about {
@@ -286,21 +356,49 @@ footer {
     }
 
     .about p {
-        padding-right: 0 !important;   /* overrides the inline padding-right: 30px */
+        padding-right: 0 !important;
     }
 
-    /* nav: let the links wrap onto a second line instead of running off-screen */
-    .mycontainer {
-        flex-wrap: wrap;
-        margin-left: -10px;
-    }
-    .mycontainer > div {
-        margin: 6px 10px;
+    /* Project list: fix items collapsing on each other */
+    .project-item {
+        line-height: 1.4;
+        margin-bottom: 4px;
     }
 
-    /* the footer is fixed, so leave room so it doesn't cover the contacts */
-    #content-wrap {
-        padding-bottom: 80px;
+    .project-item h3 {
+        font-size: 14px;
+    }
+
+    /* Project description cards */
+    .project-description {
+        margin-left: 8px;
+        margin-right: 8px;
+        padding: 14px 16px;
+    }
+
+    /* Education list cards */
+    .education-list > div {
+        padding: 12px 16px;
+    }
+
+    /* Now page */
+    .now-container {
+        width: 100%;
+    }
+
+    /* Compact project list header */
+    .project-list h2 {
+        margin-bottom: 2px;
+    }
+
+    .project-list pre {
+        margin-top: 0;
+    }
+
+    /* Footer: match mobile body padding */
+    footer {
+        margin-left: -16px;
+        margin-right: -16px;
     }
 }
 /* ==========================================================================
