@@ -127,8 +127,64 @@
       </footer>
     </div>
     <div class="flowers" aria-hidden="true">
-      <img src="assets/flowers/no-bg-flower1.png" class="flower f1" alt="">
-      <img src="assets/flowers/no-bg-flower2.png" class="flower f2" alt="">
+      <img src="assets/flowers/no-bg-flower1.png" class="flower f1 draggable" alt="">
+      <img src="assets/flowers/no-bg-flower2.png" class="flower f2 draggable" alt="">
     </div>
+    <script>
+      (function() {
+        var active = null, offsetX, offsetY;
+
+        function findFlower(x, y) {
+          var flowers = document.querySelectorAll('.draggable');
+          for (var i = 0; i < flowers.length; i++) {
+            var r = flowers[i].getBoundingClientRect();
+            if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return flowers[i];
+          }
+          return null;
+        }
+
+        function start(x, y) {
+          var el = findFlower(x, y);
+          if (!el) return false;
+          active = el;
+          var rect = el.getBoundingClientRect();
+          offsetX = x - rect.left;
+          offsetY = y - rect.top;
+          el.style.pointerEvents = 'auto';
+          el.style.cursor = 'grabbing';
+          return true;
+        }
+
+        function move(x, y) {
+          if (!active) return;
+          active.style.left = (x - offsetX) + 'px';
+          active.style.top = (y - offsetY) + 'px';
+          active.style.right = 'auto';
+          active.style.bottom = 'auto';
+        }
+
+        function end() {
+          if (!active) return;
+          active.style.pointerEvents = 'none';
+          active.style.cursor = '';
+          active = null;
+        }
+
+        document.addEventListener('mousedown', function(e) {
+          if (start(e.clientX, e.clientY)) e.preventDefault();
+        });
+        document.addEventListener('mousemove', function(e) { move(e.clientX, e.clientY); });
+        document.addEventListener('mouseup', end);
+
+        document.addEventListener('touchstart', function(e) {
+          var t = e.touches[0];
+          if (start(t.clientX, t.clientY)) e.preventDefault();
+        });
+        document.addEventListener('touchmove', function(e) {
+          if (active) { var t = e.touches[0]; move(t.clientX, t.clientY); }
+        });
+        document.addEventListener('touchend', end);
+      })();
+    </script>
   </body>
 </html>

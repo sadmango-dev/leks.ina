@@ -405,12 +405,12 @@ footer {
    8. Flowers!!
    ========================================================================== */
 .flowers {
-    position: fixed;        /* use "absolute" if they should scroll with the page */
+    position: fixed;
     inset: 0;
     pointer-events: none;   /* clicks go through to links underneath */
-    z-index: -1;            /* sits behind your text */
+    z-index: 10;
   }
-  
+
   .flower {
     position: absolute;
     height: auto;
@@ -418,6 +418,8 @@ footer {
     width: clamp(80px, 16vw, 260px);
     opacity: 0.80;
   }
+
+
   
   .f1 { top: 20%;    left: 3%;   transform: rotate(-12deg); }
   .f2 { top: 40%;   right: 6%;  transform: rotate(8deg); }
